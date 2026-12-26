@@ -42,12 +42,11 @@ export const certifications: Certification[] = [
   },
   {
     id: 'python-essentials',
-    title: 'Python Essentials',
+    title: 'Python Essentials 1',
     issuer: 'Cisco Networking Academy',
     category: 'Programming',
     completionStatus: 'completed',
     completionYear: 2025,
-    details: 'Exact course title and level are awaiting confirmation.',
   },
   {
     id: 'linux-essentials',

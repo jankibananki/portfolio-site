@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameBuild } from '../../data/portfolio';
 
-type GamePlayerProps = { title: string; build?: GameBuild };
+type GamePlayerProps = { title: string; build?: GameBuild; poster?: string };
 type Status = 'idle' | 'document' | 'initializing' | 'ready' | 'error';
 
 function gameError(message: string) {
@@ -11,7 +11,7 @@ function gameError(message: string) {
  return message;
 }
 
-export default function GamePlayer({ title, build }: GamePlayerProps) {
+export default function GamePlayer({ title, build, poster }: GamePlayerProps) {
  const container = useRef<HTMLDivElement>(null);
  const frame = useRef<HTMLIFrameElement>(null);
  const playButton = useRef<HTMLButtonElement>(null);
@@ -45,7 +45,7 @@ export default function GamePlayer({ title, build }: GamePlayerProps) {
  async function fullscreen() {
   try {
    if (!document.fullscreenEnabled || !container.current?.requestFullscreen) {
-    setFullscreenError('Fullscreen is unavailable here. Use Open game in new tab, then maximize that window.');
+    setFullscreenError('Fullscreen is unavailable here. Use Open in new tab, then maximize that window.');
     return;
    }
    await container.current.requestFullscreen();
@@ -71,9 +71,7 @@ export default function GamePlayer({ title, build }: GamePlayerProps) {
   playButton.current?.focus();
  }
  return <section className="game-section" aria-labelledby="game-heading">
-  <h2 id="game-heading">// play_game</h2>
-  <p>Play {title} in your browser. The game downloads about 100 MB when you press Play.</p>
-  <p className="game-desktop-note">Desktop play with a keyboard and mouse is recommended.</p>
+  <h2 id="game-heading" className="sr-only">Play {title}</h2>
   <div className="game-player" ref={container}>
    {build && playing ? <>
     <iframe ref={frame} title={`${title} — Play Game`} src={build.url}
@@ -84,30 +82,28 @@ export default function GamePlayer({ title, build }: GamePlayerProps) {
      {status === 'error' ? 'The game reported an error. See details below.' :
       status === 'document' ? 'Opening game document…' : `Initializing Unity… ${progress}%`}
     </p>}
-    <button className="game-close-overlay hero-button" onClick={close}>[ close player ]</button>
+    <button className="game-close-overlay button" onClick={close}>Close player</button>
    </> : <div className="game-placeholder">
-    <h3>{title} / Unity WebGL</h3>
-    <p>{build ? 'Ready when you are.' : 'Build not connected yet.'}</p>
-    <button ref={playButton} className="hero-button hero-button-primary" disabled={!build} onClick={start}>
-     [ PLAY {title.toUpperCase()} ]
-    </button>
+    {poster && <img src={poster} alt="" />}
+    <button ref={playButton} className="button button-primary" disabled={!build} onClick={start}>Play {title}</button>
    </div>}
   </div>
+  {!playing && <p className="game-note">Runs in your browser and downloads about 100 MB when you press Play. Best on a desktop with a keyboard and mouse.</p>}
   {playing && <div className="game-actions">
-   <button className="hero-button" onClick={fullscreen}>[ fullscreen ]</button>
-   <button className="hero-button" onClick={close}>[ close player ]</button>
-   <a className="hero-button" href={build?.url} target="_blank" rel="noopener noreferrer">[ open game in new tab ]</a>
+   <button className="button" onClick={fullscreen}>Fullscreen</button>
+   <button className="button" onClick={close}>Close player</button>
+   <a className="button" href={build?.url} target="_blank" rel="noopener noreferrer">Open in new tab</a>
   </div>}
   {status === 'ready' && <p role="status">Unity initialized. Click inside the game to focus keyboard and mouse input.</p>}
     {error && <div role="alert" className="game-error">
    <p>{error}</p>
    <p>For an editor preview, open this URL in your desktop browser: <code>{window.location.href}</code></p>
-   {build && <a href={build.url} target="_blank" rel="noopener noreferrer">[ open standalone game ]</a>}
+   {build && <a href={build.url} target="_blank" rel="noopener noreferrer">Open standalone game</a>}
   </div>}
   {fullscreenError && <p role="status">{fullscreenError}</p>}
   {playing && status !== 'ready' && status !== 'error' &&
    <p className="game-load-help">First launch may take a while. If loading stalls, close and retry, or open the game in a new tab to inspect its error messages.</p>}
-  <details className="game-controls"><summary>Controls / instructions</summary>
+  <details className="game-controls" open><summary>Controls</summary>
    {build?.controls.length ? <ul>{build.controls.map(control => <li key={control}>{control}</li>)}</ul> :
     <p>Use the in-game instructions for movement and combat. Exact key bindings have not been confirmed.</p>}
   </details>

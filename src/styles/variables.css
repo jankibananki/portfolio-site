@@ -1,5 +1,15 @@
 :root {
- --bg:#08070c; --bg-secondary:#100d15; --accent:#d4b0f5; --accent-muted:#a77bd4;
- --text-primary:#e8e1ed; --text-secondary:#a99bb5; --border:#665276; --border-bright:#d4b0f5;
- --font-terminal:'Courier New',Courier,monospace; --content-width:1200px;
+  --bg: #08070c;
+  --bg-secondary: #100d15;
+  --accent: #d4b0f5;
+  --accent-muted: #a77bd4;
+  --text-primary: #e8e1ed;
+  --text-secondary: #a99bb5;
+  --border: #665276;
+  --line: #2b2234;
+  --panel: rgb(8 7 12 / .94);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --gutter: max(20px, 4vw);
+  --shell-height: 48px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }

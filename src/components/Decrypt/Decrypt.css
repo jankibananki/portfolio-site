@@ -1,0 +1,4 @@
+/* The real text always holds the space, so nothing reflows while it decrypts. */
+.decrypt { position: relative; display: inline-block; }
+.decrypt-hidden { opacity: 0; }
+.decrypt-cipher { position: absolute; left: 0; top: 0; white-space: nowrap; color: var(--accent); }

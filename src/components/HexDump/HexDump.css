@@ -1,0 +1,10 @@
+.hexdump { font: 400 clamp(11px, 3.1vw, 17px) / 1 var(--font-mono); font-variant-ligatures: none; cursor: crosshair; width: max-content; max-width: 100%; }
+.hexdump-row { display: grid; grid-template-columns: 4ch 24ch 8ch; gap: 2ch; border-bottom: 1px solid var(--line); }
+.hexdump-row > span { display: flex; }
+.hexdump-row > span > span { padding-block: .6em; white-space: pre; text-align: center; }
+.hexdump-offset { color: var(--border); padding-block: .6em; }
+.hexdump-bytes { color: var(--accent-muted); }
+.hexdump-bytes > span { width: 3ch; }
+.hexdump-text { color: var(--text-primary); }
+.hexdump-text > span { width: 1ch; }
+.hexdump .is-active { background: var(--accent); color: var(--bg); }
